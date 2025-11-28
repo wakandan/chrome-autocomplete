@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Complete Extension Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #e8e8e8;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #8892b0;
+      margin-bottom: 40px;
+    }
+
+    .test-section {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .test-section h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #ccd6f6;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .instructions {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(100, 255, 218, 0.1);
+      border-radius: 8px;
+      border-left: 4px solid #64ffda;
+    }
+
+    .instructions h3 {
+      color: #64ffda;
+      margin-bottom: 12px;
+    }
+
+    .instructions ol {
+      padding-left: 20px;
+      line-height: 1.8;
+      color: #8892b0;
+    }
+
+    .instructions code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #64ffda;
+    }
+
+    [contenteditable] {
+      min-height: 80px;
+      padding: 12px 16px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    [contenteditable]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Auto Complete Extension Test</h1>
+    <p class="subtitle">Test the autocomplete functionality on different input types</p>
+
+    <div class="test-section">
+      <h2>1. Standard Text Input</h2>
+      <input type="text" placeholder="Start typing here... try 'hel' for 'hello'">
+    </div>
+
+    <div class="test-section">
+      <h2>2. Textarea</h2>
+      <textarea placeholder="Type a longer message... try words like 'bec' for 'because'"></textarea>
+    </div>
+
+    <div class="test-section">
+      <h2>3. Contenteditable</h2>
+      <div contenteditable="true">Click here and start typing...</div>
+    </div>
+
+    <div class="test-section">
+      <h2>4. Search Input</h2>
+      <input type="search" placeholder="Search field... try 'imp' for 'important'">
+    </div>
+
+    <div class="instructions">
+      <h3>How to Test</h3>
+      <ol>
+        <li>Load the extension in Chrome: <code>chrome://extensions</code></li>
+        <li>Enable "Developer mode" (top right toggle)</li>
+        <li>Click "Load unpacked" and select the extension folder</li>
+        <li>Open this test page or any website</li>
+        <li>Type at least 3 characters in any text field</li>
+        <li>Ghost text suggestions should appear after the cursor</li>
+        <li>Press <span class="kbd">Tab</span> to accept, <span class="kbd">Esc</span> to dismiss</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
+

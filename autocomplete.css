@@ -1,0 +1,22 @@
+/* Auto Complete Extension - Ghost Text Styles */
+
+#autocomplete-ghost-overlay {
+  color: rgba(150, 150, 150, 0.8) !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Ensure the overlay doesn't interfere with page interactions */
+#autocomplete-ghost-overlay * {
+  pointer-events: none !important;
+}
+
