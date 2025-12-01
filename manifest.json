@@ -7,7 +7,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["dictionary.js", "content.js"],
+      "js": ["dictionary.js", "lib/autocomplete-core.js", "content.js"],
       "css": ["autocomplete.css"],
       "run_at": "document_idle"
     }

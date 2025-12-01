@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome Extension Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #e8e8e8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #8892b0;
+      font-size: 14px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .status-item {
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status-item.checking {
+      background: rgba(255, 217, 61, 0.15);
+      color: #ffd93d;
+      border: 1px solid rgba(255, 217, 61, 0.3);
+    }
+
+    .status-item.success {
+      background: rgba(100, 255, 218, 0.15);
+      color: #64ffda;
+      border: 1px solid rgba(100, 255, 218, 0.3);
+    }
+
+    .status-item.error {
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+
+    .test-section {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .test-section h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #ccd6f6;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="search"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(100, 126, 234, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    [contenteditable] {
+      min-height: 70px;
+      padding: 14px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 16px;
+    }
+
+    [contenteditable]:focus {
+      outline: none;
+      border-color: rgba(100, 126, 234, 0.5);
+    }
+
+    [contenteditable]:empty:before {
+      content: attr(data-placeholder);
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .instructions {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(100, 126, 234, 0.1);
+      border-radius: 10px;
+      border-left: 3px solid #667eea;
+    }
+
+    .instructions h3 {
+      color: #667eea;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .instructions p {
+      color: #8892b0;
+      line-height: 1.7;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 11px;
+      color: #64ffda;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .warning {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(255, 107, 107, 0.1);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+      font-size: 13px;
+      display: none;
+    }
+
+    .warning.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chrome Extension Test Page</h1>
+      <p class="subtitle">This page does NOT load the autocomplete library — Chrome extension only</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-item checking" id="extension-status">Checking for extension...</div>
+    </div>
+
+    <div class="warning" id="warning">
+      <strong>Extension not detected!</strong><br>
+      Please install the Auto Complete extension from <code>chrome://extensions</code>
+    </div>
+
+    <div class="test-section">
+      <h2>Text Input</h2>
+      <input type="text" placeholder="Type here... try 'hel' for 'help'">
+    </div>
+
+    <div class="test-section">
+      <h2>Search Input</h2>
+      <input type="search" placeholder="Search something... try 'bec' for 'because'">
+    </div>
+
+    <div class="test-section">
+      <h2>Textarea</h2>
+      <textarea placeholder="Write a longer message... try 'imp' for 'important'"></textarea>
+    </div>
+
+    <div class="test-section">
+      <h2>Contenteditable</h2>
+      <div contenteditable="true" data-placeholder="Click and type here..."></div>
+    </div>
+
+    <div class="instructions">
+      <h3>Keyboard Shortcuts</h3>
+      <p><span class="kbd">Tab</span> or <span class="kbd">1</span> — Accept first suggestion</p>
+      <p><span class="kbd">2</span> — Accept second suggestion</p>
+      <p><span class="kbd">3</span> — Accept third suggestion</p>
+      <p><span class="kbd">Esc</span> — Dismiss suggestions</p>
+    </div>
+  </div>
+
+  <script>
+    // Check if extension is loaded (wait a bit for content script to run)
+    setTimeout(() => {
+      const statusEl = document.getElementById('extension-status');
+      const warningEl = document.getElementById('warning');
+      
+      // Check for extension markers
+      const extensionLoaded = window.__autocompleteExtensionLoaded || 
+                              document.getElementById('autocomplete-suggestion-overlay');
+      
+      if (extensionLoaded) {
+        statusEl.textContent = 'Extension Active';
+        statusEl.classList.remove('checking');
+        statusEl.classList.add('success');
+      } else {
+        statusEl.textContent = 'Extension Not Found';
+        statusEl.classList.remove('checking');
+        statusEl.classList.add('error');
+        warningEl.classList.add('show');
+      }
+    }, 500);
+  </script>
+</body>
+</html>
+

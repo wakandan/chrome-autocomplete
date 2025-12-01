@@ -1,22 +1,68 @@
-/* Auto Complete Extension - Ghost Text Styles */
+/* Auto Complete Extension - Suggestion Styles */
 
-#autocomplete-ghost-overlay {
-  color: rgba(150, 150, 150, 0.8) !important;
+#autocomplete-suggestion-overlay {
   background: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  text-decoration: none !important;
   user-select: none !important;
   -webkit-user-select: none !important;
   display: flex !important;
   align-items: center !important;
+  gap: 12px !important;
 }
 
-/* Ensure the overlay doesn't interfere with page interactions */
-#autocomplete-ghost-overlay * {
+/* Individual suggestion item */
+.autocomplete-suggestion-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
   pointer-events: none !important;
 }
 
+/* Key hint badge (Tab, 2, 3) */
+.autocomplete-key-hint {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 18px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+  background: rgba(100, 100, 100, 0.3) !important;
+  border-radius: 3px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: rgba(150, 150, 150, 0.9) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Suggestion text */
+.autocomplete-suggestion-text {
+  color: rgba(150, 150, 150, 0.8) !important;
+  pointer-events: none !important;
+}
+
+/* First suggestion (primary) */
+.autocomplete-suggestion-item:first-child .autocomplete-suggestion-text {
+  color: rgba(150, 150, 150, 0.9) !important;
+}
+
+.autocomplete-suggestion-item:first-child .autocomplete-key-hint {
+  background: rgba(100, 126, 234, 0.4) !important;
+  color: rgba(200, 200, 255, 0.95) !important;
+}
+
+/* Second and third suggestions (dimmer) */
+.autocomplete-suggestion-item:not(:first-child) .autocomplete-suggestion-text {
+  color: rgba(150, 150, 150, 0.6) !important;
+}
+
+/* Ensure overlay doesn't interfere with page interactions */
+#autocomplete-suggestion-overlay * {
+  pointer-events: none !important;
+}
